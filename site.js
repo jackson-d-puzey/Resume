@@ -42,6 +42,7 @@
           next === 'en' ? 'Switch language to Italian' : 'Cambia lingua in inglese');
       }
       DECK_LABEL = next === 'it' ? DECK_IT : DECK_EN;
+      VIDEO_LABEL = next === 'it' ? VIDEO_IT : VIDEO_EN;
     }
 
     if (btn) btn.addEventListener('click', function () { apply(lang === 'en' ? 'it' : 'en'); });
@@ -52,21 +53,27 @@
     luxury: { count: 27, prefix: 'deck-luxury-' },
     report: { count: 21, prefix: 'deck-report-' },
     costa:  { count: 20, prefix: 'deck-costa-'  },
-    levis:  { count: 11, prefix: 'deck-levis-'  }
+    levis:  { count: 11, prefix: 'deck-levis-'  },
+    r:      { count: 18, prefix: 'deck-r-'      }
   };
   var DECK_EN = {
     luxury: 'Luxury Goods Distribution — Presentation',
     report: 'Luxury Goods Distribution — Full Report',
     costa:  'Costa Crociere — Digital Strategy',
-    levis:  "Levi's — Brand & Competitor Analysis"
+    levis:  "Levi's — Brand & Competitor Analysis",
+    r:      'Business Analytics in R'
   };
   var DECK_IT = {
     luxury: 'Distribuzione dei Beni di Lusso — Presentazione',
     report: 'Distribuzione dei Beni di Lusso — Report',
     costa:  'Costa Crociere — Strategia Digitale',
-    levis:  "Levi's — Analisi di Brand e Concorrenza"
+    levis:  "Levi's — Analisi di Brand e Concorrenza",
+    r:      'Business Analytics in R'
   };
   var DECK_LABEL = DECK_EN;
+  var VIDEO_EN = 'Certification Compliance Tracker · Demo with made-up data';
+  var VIDEO_IT = 'Tracker di Conformità delle Certificazioni · Demo con dati inventati';
+  var VIDEO_LABEL = VIDEO_EN;
 
   try {
     var lb      = document.getElementById('lb');
@@ -171,4 +178,49 @@
     }, { passive: true });
 
   } catch (err) { /* decks unavailable; rest of page still works */ }
+
+  /* ── 4. video lightbox ─────────────────── */
+  try {
+    var vb      = document.getElementById('vb');
+    var vbVideo = document.getElementById('vbVideo');
+    var vbTitle = document.getElementById('vbTitle');
+    var vbClose = document.getElementById('vbClose');
+    var vbLast  = null;
+
+    function vOpen(el) {
+      vbLast = document.activeElement;
+      vbTitle.textContent = VIDEO_LABEL;
+      if (el.dataset.poster) vbVideo.poster = el.dataset.poster;
+      vbVideo.src = el.dataset.video;
+      vb.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      vbClose.focus();
+      var p = vbVideo.play();
+      if (p && p.catch) p.catch(function () { /* autoplay blocked; controls still work */ });
+    }
+    function vClose() {
+      vbVideo.pause();
+      vbVideo.removeAttribute('src');
+      vbVideo.load();
+      vb.classList.remove('is-open');
+      document.body.style.overflow = '';
+      if (vbLast && vbLast.focus) vbLast.focus();
+    }
+
+    document.querySelectorAll('[data-video]').forEach(function (el) {
+      el.addEventListener('click', function () { vOpen(el); });
+    });
+    vbClose.addEventListener('click', vClose);
+    vb.addEventListener('click', function (e) { if (e.target === vb) vClose(); });
+    document.addEventListener('keydown', function (e) {
+      if (!vb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') vClose();
+      if (e.key === 'Tab') {
+        var f = vb.querySelectorAll('button, video');
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  } catch (err) { /* video unavailable; rest of page still works */ }
 })();

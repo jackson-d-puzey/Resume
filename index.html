@@ -223,7 +223,7 @@
     <div class="sec__head rv">
     <h2 class="sec__title" data-en="Selected Work" data-it="Progetti Selezionati">Selected Work</h2>
     </div>
-    <p class="work__intro rv" data-en="Consulting projects from Università Bocconi: luxury retail distribution, fashion brand positioning, and digital strategy." data-it="Progetti di consulenza svolti all&#39;Università Bocconi: distribuzione del lusso, posizionamento di brand moda e strategia digitale.">Consulting projects from Università Bocconi: luxury retail distribution, fashion brand positioning, and digital strategy.</p>
+    <p class="work__intro rv" data-en="Consulting projects from Università Bocconi on luxury retail distribution, fashion brand positioning, and digital strategy. Also analytics coursework in R at BYU and an operations project at Topgolf." data-it="Progetti di consulenza svolti all&#39;Università Bocconi su distribuzione del lusso, posizionamento di brand moda e strategia digitale. Inoltre un corso di analytics in R alla BYU e un progetto operativo da Topgolf.">Consulting projects from Università Bocconi on luxury retail distribution, fashion brand positioning, and digital strategy. Also analytics coursework in R at BYU and an operations project at Topgolf.</p>
 
     <button class="proj rv" type="button" data-deck="luxury">
       <span class="proj__id">01</span>
@@ -264,6 +264,26 @@
       <span class="proj__desc" data-en="Brand image and retail experience benchmarked against Zara, with positioning recommendations for the women&#39;s and Gen Z segments." data-it="Immagine di marca ed esperienza retail confrontate con Zara, con raccomandazioni di posizionamento per i segmenti femminile e Gen Z.">Brand image and retail experience benchmarked against Zara, with positioning recommendations for the women's and Gen Z segments.</span>
       <span class="proj__cta" data-en="Open" data-it="Apri">Open</span>
     </button>
+
+    <button class="proj rv" type="button" data-deck="r">
+      <span class="proj__id">05</span>
+      <span>
+        <span class="proj__title" data-en="Business Analytics in R" data-it="Business Analytics in R">Business Analytics in R</span>
+        <span class="proj__course" data-en="Intro Business Analytics · BYU · 2026" data-it="Intro Business Analytics · BYU · 2026">Intro Business Analytics · BYU · 2026</span>
+      </span>
+      <span class="proj__desc" data-en="Weekly R assignments in Posit Cloud. I summarized real data sets with dplyr, built charts with ggplot2, wrote loops and functions, and fit regression models. In one, adding variables and interactions raised the share of auction price explained from 14% to 76%." data-it="Esercitazioni settimanali in R su Posit Cloud. Ho analizzato dati reali con dplyr, creato grafici con ggplot2, scritto cicli e funzioni e stimato modelli di regressione. In uno, aggiungendo variabili e interazioni, la quota del prezzo d&#39;asta spiegata è salita dal 14% al 76%.">Weekly R assignments in Posit Cloud. I summarized real data sets with dplyr, built charts with ggplot2, wrote loops and functions, and fit regression models. In one, adding variables and interactions raised the share of auction price explained from 14% to 76%.</span>
+      <span class="proj__cta" data-en="Open" data-it="Apri">Open</span>
+    </button>
+
+    <button class="proj rv" type="button" data-video="certs-tracker-demo.mp4" data-poster="certs-tracker-poster.jpg">
+      <span class="proj__id">06</span>
+      <span>
+        <span class="proj__title" data-en="Certification Compliance Tracker" data-it="Tracker di Conformità delle Certificazioni">Certification Compliance Tracker</span>
+        <span class="proj__course" data-en="Operations · Topgolf · 2026" data-it="Operazioni · Topgolf · 2026">Operations · Topgolf · 2026</span>
+      </span>
+      <span class="proj__desc" data-en="Built an Excel tracker for about 200 employees. It shows each person&#39;s food and on-premise permits next to their status in the scheduling and HR systems, and colors every expiration date by how soon it lapses. A second tab lists anyone missing a permit or expiring soon. It cut hours of manual work, and the team reached 100% compliance. The video uses made-up names and IDs." data-it="Creato un tracker Excel per circa 200 dipendenti. Riporta i permessi alimentari e di somministrazione di ogni persona accanto allo stato nei sistemi di turni e HR, e colora ogni scadenza in base a quanto è vicina. Una seconda scheda elenca chi non ha un permesso o lo ha in scadenza. Ha fatto risparmiare ore di lavoro manuale e il team ha raggiunto il 100% di conformità. Il video usa nomi e ID inventati.">Built an Excel tracker for about 200 employees. It shows each person's food and on-premise permits next to their status in the scheduling and HR systems, and colors every expiration date by how soon it lapses. A second tab lists anyone missing a permit or expiring soon. It cut hours of manual work, and the team reached 100% compliance. The video uses made-up names and IDs.</span>
+      <span class="proj__cta" data-en="Watch" data-it="Guarda">Watch</span>
+    </button>
   </div>
 </section>
 
@@ -301,6 +321,8 @@
 
       <div class="rv">
         <p class="sub sub--sp" data-en="Certifications" data-it="Certificazioni">Certifications</p>
+        <div class="cred cred--lead"><span class="cred__n">INSIDE LVMH Certificate</span><span class="cred__src">LVMH · 2026</span></div>
+        <p class="cred__note" data-en="Specialization in operations and supply chain, retail, and client experience. Four courses and a final assessment on the LVMH ecosystem and the fundamentals and key challenges of the luxury industry. Certified November 2026." data-it="Specializzazione in operations e supply chain, retail e client experience. Quattro corsi e una valutazione finale sull&#39;ecosistema LVMH e sui fondamenti e le sfide principali dell&#39;industria del lusso. Certificato a novembre 2026.">Specialization in operations and supply chain, retail, and client experience. Four courses and a final assessment on the LVMH ecosystem and the fundamentals and key challenges of the luxury industry. Certified November 2026.</p>
         <div class="creds">
           <div>
             <div class="cred"><span class="cred__n" data-en="Commercial Real Estate Job Simulation" data-it="Commercial Real Estate Job Simulation">Commercial Real Estate Job Simulation</span><span class="cred__src">CBRE</span></div>
@@ -375,6 +397,16 @@
     <button class="lb__nav" id="lbNext" type="button" aria-label="Next slide">›</button>
   </div>
   <div class="lb__film" id="lbFilm"></div>
+</div>
+
+<div class="lb" id="vb" role="dialog" aria-modal="true" aria-labelledby="vbTitle">
+  <div class="lb__bar">
+    <span class="lb__title" id="vbTitle"></span>
+    <button class="lb__x" id="vbClose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="lb__stage">
+    <video id="vbVideo" controls playsinline preload="none"></video>
+  </div>
 </div>
 
 <script src="site.js" defer></script>
