@@ -207,8 +207,10 @@
       if (vbLast && vbLast.focus) vbLast.focus();
     }
 
-    document.querySelectorAll('[data-video]').forEach(function (el) {
-      el.addEventListener('click', function () { vOpen(el); });
+    // delegated, so links rebuilt by the language toggle keep working
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-video]') : null;
+      if (el) vOpen(el);
     });
     vbClose.addEventListener('click', vClose);
     vb.addEventListener('click', function (e) { if (e.target === vb) vClose(); });
