@@ -276,7 +276,7 @@ a { color: inherit; }
 }
 
 /* ── work (dark) ─────────────────────────── */
-.work { background: var(--ink); color: var(--invert); padding-block: 84px; }
+.work { background: var(--ink); color: var(--invert); padding-block: 84px; overflow: hidden; }
 .work .sec__num { color: rgba(250,249,245,.45); }
 .work .sec__title { color: var(--invert); }
 .work__intro {
@@ -290,18 +290,25 @@ a { color: inherit; }
   padding: 26px 0 26px; cursor: pointer; font: inherit;
   display: grid; grid-template-columns: 58px 320px 1fr auto;
   gap: 36px; align-items: center;
-  transition: background .25s;
+  position: relative; isolation: isolate;
 }
+/* hover band runs the full width of the page; the row content stays in the column */
+.proj::before {
+  content: ''; position: absolute; top: 0; bottom: 0;
+  left: -100vw; right: -100vw; z-index: -1;
+  background: rgba(250,249,245,.045); opacity: 0;
+  transition: opacity .25s; pointer-events: none;
+}
+.proj:hover::before { opacity: 1; }
 .proj + .proj { border-top-color: rgba(250,249,245,.16); }
 .proj:last-child { border-bottom: 1px solid rgba(250,249,245,.3); }
 .proj--static { cursor: default; }
-.proj--static:hover { background: none; }
+.proj--static::before { display: none; }
 .proj__tag {
   font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
   text-transform: uppercase; color: rgba(250,249,245,.45);
   padding: 12px 20px; white-space: nowrap;
 }
-.proj:hover { background: rgba(250,249,245,.045); }
 .proj__id {
   font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
   color: rgba(250,249,245,.45);
