@@ -338,10 +338,17 @@ a { color: inherit; }
   padding: 12px 20px; white-space: nowrap;
 }
 .proj:hover .proj__cta { background: var(--invert); color: var(--ink); }
+/* a row with more than one button: only the hovered button fills */
+.proj--multi { cursor: default; }
+.proj__ctas { display: flex; gap: 8px; }
+.proj__ctas .proj__cta { background: none; color: inherit; font-family: var(--mono); cursor: pointer; }
+.proj--multi:hover .proj__cta { background: none; color: inherit; }
+.proj--multi .proj__cta:hover, .proj--multi .proj__cta:focus-visible { background: var(--invert); color: var(--ink); }
 @media (max-width: 1080px) {
   .proj { grid-template-columns: 44px 1fr; gap: 10px 18px; align-items: start; }
-  .proj__desc, .proj__cta, .proj__tag { grid-column: 2; }
+  .proj__desc, .proj__cta, .proj__tag, .proj__ctas { grid-column: 2; }
   .proj__cta { justify-self: start; margin-top: 6px; }
+  .proj__ctas { justify-self: start; }
   .proj__tag { justify-self: start; padding: 0; }
 }
 
@@ -508,7 +515,7 @@ a { color: inherit; }
 /* ── print ───────────────────────────────── */
 @media print {
   .nav, .lang, .lb, .hero__img, .hero__credit, .exp__figure,
-  .edu__figure, .contact__img, .proj__cta, .proj__tag, .btn, .demo-link { display: none !important; }
+  .edu__figure, .contact__img, .proj__cta, .proj__ctas, .proj__tag, .btn, .demo-link { display: none !important; }
   body { background: #fff; color: #000; font-size: 10.5pt; }
   .hero { margin-top: 0; background: #fff; }
   .hero__card { position: static; max-width: none; padding: 0 0 18px; box-shadow: none; }

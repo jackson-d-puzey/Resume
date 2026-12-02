@@ -54,21 +54,24 @@
     report: { count: 21, prefix: 'deck-report-' },
     costa:  { count: 20, prefix: 'deck-costa-'  },
     levis:  { count: 11, prefix: 'deck-levis-'  },
-    r:      { count: 18, prefix: 'deck-r-'      }
+    r:      { count: 18, prefix: 'deck-r-'      },
+    alh:    { count: 7,  prefix: 'deck-alh-'    }
   };
   var DECK_EN = {
     luxury: 'Luxury Goods Distribution — Presentation',
     report: 'Luxury Goods Distribution — Full Report',
     costa:  'Costa Crociere — Digital Strategy',
     levis:  "Levi's — Brand & Competitor Analysis",
-    r:      'Business Analytics in R'
+    r:      'Business Analytics in R',
+    alh:    'A Lettered Home — Email Newsletter Results'
   };
   var DECK_IT = {
     luxury: 'Distribuzione dei Beni di Lusso — Presentazione',
     report: 'Distribuzione dei Beni di Lusso — Report',
     costa:  'Costa Crociere — Strategia Digitale',
     levis:  "Levi's — Analisi di Brand e Concorrenza",
-    r:      'Business Analytics in R'
+    r:      'Business Analytics in R',
+    alh:    'A Lettered Home — Risultati della Newsletter'
   };
   var DECK_LABEL = DECK_EN;
   var VIDEO_EN = 'Certification Compliance Tracker · Demo with made-up data';
